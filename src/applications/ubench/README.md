@@ -1,0 +1,1 @@
+DSA_CACHE_INJECTION=off sudo -E ./bin/ubench/dsa-memcpy-per-size

@@ -1,0 +1,39 @@
+# FROM ubuntu:23.04
+
+# COPY DTO /root/DTO
+# WORKDIR /root
+# ENV DEBIAN_FRONTEND=noninteractive
+
+# RUN apt update -y && \
+#     apt install -y build-essential && \
+#     apt install -y autoconf automake autotools-dev libtool pkgconf asciidoc xmlto && \
+#     apt install -y uuid-dev libjson-c-dev libkeyutils-dev libz-dev libssl-dev && \
+#     apt install -y debhelper devscripts debmake quilt fakeroot lintian asciidoctor && \
+#     apt install -y file gnupg patch patchutils && \
+#     apt install -y git && \
+#     git clone https://github.com/intel/idxd-config.git && \
+#     cd /root/idxd-config && \
+#     ./autogen.sh && \
+#     ./configure CFLAGS='-g -O2' --prefix=/usr --sysconfdir=/etc --libdir=/usr/lib64 && \
+#     make && \
+#     make check && \
+#     make install && \
+#     cd /root/DTO && \
+#     make all
+
+FROM intel/intel-idxd-config-initcontainer:devel
+COPY DTO /root/DTO
+WORKDIR /root
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt update -y && \
+    apt install -y build-essential && \
+    apt install -y linux-libc-dev libaccel-config-dev uuid-dev && \
+    apt install -y time && \
+    cd /root/DTO && \
+    make libdto && \
+    make install && \
+    make dto-test && \
+    make dto-test-wodto 
+
+ENTRYPOINT []

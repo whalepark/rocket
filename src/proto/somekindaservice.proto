@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+service SomeKindaService {
+  rpc Nop(NopRequest) returns (NopResponse);
+  rpc Echo(EchoRequest) returns (EchoResponse);
+  rpc Configure(ConfigureRequest) returns (ConfigureResponse);
+  rpc RequestFrame(RequestFrameRequest) returns (RequestFrameResponse);
+  rpc RequestFrameGaussian(RequestFrameRequest) returns (RequestFrameResponse);
+}
+
+message NopRequest {
+  int32 key = 1;
+  string message = 2;
+}
+
+message NopResponse {
+  int32 key = 1;
+  string message = 2;
+}
+
+message EchoRequest {
+  int32 key = 1;
+  string message = 2;
+}
+
+message EchoResponse {
+  int32 key = 1;
+  string message = 2;
+}
+
+message ConfigureRequest {
+  int32 key = 1;
+  string configurations = 2;
+}
+
+message ConfigureResponse {
+  int32 key = 1;
+  int32 returnCode = 2;
+  string results = 3;
+}
+
+message RequestFrameRequest {
+  int32 key = 1;
+  int32 frameId = 2;
+  int32 prevFrameId = 3;
+  string clipTitle = 4;
+}
+
+message RequestFrameResponse {
+  int32 key = 1;
+  int32 returnCode = 2;
+  string clipTitle = 3;
+  int32 frameId = 4;
+  bytes frame = 5;
+  string results = 6;
+}
